@@ -128,6 +128,14 @@ with st.sidebar:
 # ══════════════════════════════════════════════════
 # 탭
 # ══════════════════════════════════════════════════
+if df_f.empty:
+    st.info("조건에 맞는 영상이 없습니다. 사이드바의 채널 유형·연도·영상 유형을 조정해 주세요.")
+    st.stop()
+
+if df_f["Has_Fear"].nunique() < 2:
+    st.warning("비교하려면 공포 키워드 포함·미포함 영상이 모두 필요합니다. 사이드바 필터 조건을 넓혀 주세요.")
+    st.stop()
+
 tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
     "📊 Overview", "🔥 Fear Analysis", "🔬 Causal Inference",
     "📡 Channel Explorer", "🎨 Multimodal", "💡 전략 가이드"

@@ -184,6 +184,22 @@ python collect_and_rebuild.py
 
 ---
 
+## 대시보드 필터와 회귀 검증
+
+사이드바 조건에 맞는 영상이 없거나 공포 키워드 포함·미포함 집단 중 한쪽만
+남으면, 비교 차트와 검정을 실행하지 않고 필터 조정 안내를 표시합니다.
+사이드바는 계속 사용할 수 있어 조건을 넓히면 분석 화면으로 돌아옵니다.
+두 집단이 모두 있는 필터의 계산과 검증된 전체 데이터 PSM 스냅샷은 유지합니다.
+
+```bash
+pip install -r requirements.txt pytest
+python scripts/test_pure_numpy_stats.py
+python -m pytest scripts/test_dashboard_summary.py scripts/test_dashboard_filters.py -q
+```
+
+테스트는 저장소의 데이터와 Streamlit AppTest를 사용합니다. YouTube API 키,
+새 데이터 수집이나 외부 모델은 필요하지 않습니다. CI에서도 같은 검사를 실행합니다.
+
 ## 📐 분석 방법론
 
 ### 통계 검정 (비모수)
