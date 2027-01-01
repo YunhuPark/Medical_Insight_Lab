@@ -24,7 +24,12 @@ jobs:
           python-version: '3.11'
 
       - name: Install dashboard dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt pytest
+
+      - name: Dashboard and numerical regressions
+        run: |
+          python scripts/test_pure_numpy_stats.py
+          python -m pytest scripts/test_dashboard_summary.py scripts/test_dashboard_filters.py -q
 
       - name: Syntax check — analysis scripts
         run: |
